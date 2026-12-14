@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>現在簡單式 Wh- 問句互動練習（國一）</title>
+  <!-- Load Tailwind CSS for clean, high-contrast Zoom-friendly styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'system-ui', 'sans-serif'],
+            en: ['Inter', '"Noto Sans TC"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Highlight for the target word/phrase to ask about */
+    .target-underline {
+      text-decoration: underline;
+      text-decoration-color: #4f46e5;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 6px;
+      background-color: #eef2ff;
+      color: #312e81;
+      font-weight: 700;
+      padding: 0.06em 0.35em;
+      border-radius: 0.35rem;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header & Collapsible Grammar Rule Banner -->
+  <header class="bg-slate-900 text-white border-b border-slate-700 shadow-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs sm:text-sm font-semibold mb-1">
+            <span>國一英文・Zoom 互動練習</span>
+            <span>•</span>
+            <span>Simple Present Wh- Questions</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white">
+            現在簡單式 Wh- 問句練習（10 題）
+          </h1>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div
+            id="progress-pill"
+            class="px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm sm:text-base font-bold text-emerald-300"
+          >
+            0 / 10 完成
+          </div>
+          <button
+            id="toggle-rules-btn"
+            type="button"
+            aria-expanded="true"
+            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-sm font-bold transition cursor-pointer"
+          >
+            收合文法提示 ▲
+          </button>
+          <button
+            id="reset-all-btn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 active:scale-[0.99] text-white text-sm font-bold transition cursor-pointer shadow-sm"
+          >
+            全部重設 Reset All
+          </button>
+        </div>
+      </div>
+
+      <!-- Two-Rule Collapsible Reference Banner -->
+      <div id="rules-banner" class="mt-4 pt-4 border-t border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-3 text-sm sm:text-base">
+        <div class="rounded-xl bg-slate-800/90 border border-slate-700 p-3.5">
+          <div class="font-bold text-amber-300 mb-1">① 有一般動詞（動作＋物品受詞）</div>
+          <p class="text-slate-100 leading-relaxed">
+            → 用 <span class="font-en font-bold text-amber-200 underline decoration-amber-400">do / does</span> ＋ <span class="font-bold text-white">原形動詞</span>（王不見王，不可加 <span class="font-en font-bold text-rose-300">is / am / are</span>）
+          </p>
+          <div class="mt-1.5 text-xs sm:text-sm font-en text-slate-300">
+            例：What <span class="text-amber-300 font-bold">does</span> Tom <span class="text-amber-300 font-bold">eat</span> for breakfast?
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-slate-800/90 border border-slate-700 p-3.5">
+          <div class="font-bold text-sky-300 mb-1">② 沒有一般動詞（形容詞／狀態）</div>
+          <p class="text-slate-100 leading-relaxed">
+            → 直接把 <span class="font-en font-bold text-sky-200 underline decoration-sky-400">is / am / are</span> 搬到主詞前面（不可加 <span class="font-en font-bold text-rose-300">do / does</span>）
+          </p>
+          <div class="mt-1.5 text-xs sm:text-sm font-en text-slate-300">
+            例：How <span class="text-sky-300 font-bold">are</span> the boys after class?
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Interactive Word Bank (Base Verbs — clean 6 chips, no counts) -->
+    <section aria-label="動詞單字庫 Word Bank" class="bg-white rounded-2xl border-2 border-indigo-200 shadow-sm p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs sm:text-sm font-extrabold tracking-wide">
+            WORD BANK
+          </span>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-800">
+            動詞單字庫（Base Verbs）
+          </h2>
+          <span class="text-xs sm:text-sm text-slate-600 font-medium">
+            — 點擊單字可加上或取消刪除線；先判斷句子需要「Be 動詞」還是「一般動詞」再變化填入。
+          </span>
+        </div>
+
+        <button
+          id="clear-strikethrough-btn"
+          type="button"
+          class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-[0.99] text-slate-700 border border-slate-300 text-xs sm:text-sm font-bold transition cursor-pointer"
+        >
+          清除畫線
+        </button>
+      </div>
+
+      <div id="word-bank-container" class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- Top Question Navigation Bar (#1 to #10 — Strictly Neutral, NO track labels) -->
+    <section aria-label="題號導覽列" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="text-base sm:text-lg font-extrabold text-slate-800">題號選擇</span>
+          <span class="text-xs sm:text-sm text-slate-500">（完成兩步驟後顯示 ✓）</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="view-mode-btn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs sm:text-sm font-bold transition cursor-pointer"
+          >
+            全部展開 Show All
+          </button>
+          <button
+            id="prev-btn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs sm:text-sm font-bold transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            ← 上一題
+          </button>
+          <button
+            id="next-btn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs sm:text-sm font-bold transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            下一題 →
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+        <div
+          id="progress-bar"
+          class="h-full bg-emerald-500 transition-all duration-300"
+          style="width: 0%;"
+        ></div>
+      </div>
+
+      <!-- #1 through #10 Neutral Pills -->
+      <div id="question-pills" class="grid grid-cols-5 sm:grid-cols-10 gap-2">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- Exercise Cards Container -->
+    <section id="cards-container" aria-live="polite" class="space-y-6">
+      <!-- Populated dynamically via JS -->
+    </section>
+
+    <!-- Bottom Footer -->
+    <footer class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 pb-8 text-sm text-slate-500">
+      <div>
+        小技巧：在輸入框按 <kbd class="px-2 py-0.5 rounded bg-white border border-slate-300 text-slate-700 font-semibold">Enter</kbd> 鍵可直接檢查答案。
+      </div>
+      <div id="all-complete-banner" class="hidden px-4 py-2 rounded-xl bg-emerald-100 text-emerald-900 font-bold border border-emerald-300">
+        🎉 太棒了！全部 10 題都已完成！
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    /**
+     * Clean 6 base-form verb chips (no counts, no color-coding)
+     */
+    const WORD_BANK = [
+      { id: "be", label: "be" },
+      { id: "drink", label: "drink" },
+      { id: "eat", label: "eat" },
+      { id: "play", label: "play" },
+      { id: "read", label: "read" },
+      { id: "watch", label: "watch" }
+    ];
+
+    /**
+     * All 10 dual-track exercises
+     */
+    const EXERCISES = [
+      {
+        id: 1,
+        track: "action",
+        whWord: "What",
+        beforeBlank: "Tom",
+        afterBlankBeforeTarget: "",
+        targetText: "sandwiches",
+        afterTarget: "for breakfast.",
+        step1Answer: "eats",
+        step1Accepted: ["eats"],
+        step1Hint: "看受詞 sandwiches（三明治）——人不可能「是」三明治，這是吃的動作！主詞 Tom 是第三人稱單數，動詞要加 -s。",
+        step1Explanation: "主詞 Tom 是第三人稱單數，且句中有受詞 sandwiches，因此用一般動詞 eat 的三單形式 eats。",
+        step2PromptPrefix: "What",
+        step2Answer: "What does Tom eat for breakfast?",
+        step2Accepted: [
+          "what does tom eat for breakfast",
+          "does tom eat for breakfast"
+        ],
+        step2Hint: "第 (1) 句是一般動詞 eats，造 Wh- 問句要請出助動詞 does，並把 eats 還原為原形 eat；拿掉 sandwiches 後保留 for breakfast。",
+        step2Explanation: "問事物用 What；一般動詞造問句請出 does，動詞 eats 還原成 eat，拿掉畫線的 sandwiches，保留 for breakfast。"
+      },
+      {
+        id: 2,
+        track: "be",
+        whWord: "How",
+        beforeBlank: "The boys",
+        afterBlankBeforeTarget: "",
+        targetText: "hungry",
+        afterTarget: "after class.",
+        step1Answer: "are",
+        step1Accepted: ["are"],
+        step1Hint: "hungry（餓的）是形容詞，表示狀態、沒有動作！主詞 The boys 是複數，Be 動詞要用哪一個？",
+        step1Explanation: "hungry 是形容詞，沒有動作，需用 Be 動詞；主詞 The boys 為複數，故填 are。",
+        step2PromptPrefix: "How",
+        step2Answer: "How are the boys after class?",
+        step2Accepted: [
+          "how are the boys after class",
+          "are the boys after class"
+        ],
+        step2Hint: "這句沒有一般動詞，是 Be 動詞句型！直接把 are 搬到主詞 the boys 前面，不要加 do/does。",
+        step2Explanation: "問狀態用 How；句中已有 Be 動詞 are，直接移到主詞 the boys 前面，拿掉 hungry 後保留 after class。"
+      },
+      {
+        id: 3,
+        track: "action",
+        whWord: "Where",
+        beforeBlank: "Your sister",
+        afterBlankBeforeTarget: "comic books",
+        targetText: "in her room",
+        afterTarget: ".",
+        step1Answer: "reads",
+        step1Accepted: ["reads"],
+        step1Hint: "句中有受詞 comic books（漫畫書），這是閱讀的動作！主詞 Your sister 是第三人稱單數，動詞要怎麼變化？",
+        step1Explanation: "主詞 Your sister 是第三人稱單數，搭配動作動詞 read 需加 -s 變成 reads。",
+        step2PromptPrefix: "Where",
+        step2Answer: "Where does your sister read comic books?",
+        step2Accepted: [
+          "where does your sister read comic books",
+          "does your sister read comic books"
+        ],
+        step2Hint: "問地點用 Where；助動詞用 does，reads 還原為 read。注意：受詞 comic books 要保留，in her room 整個拿掉！",
+        step2Explanation: "畫線部分 in her room 是地點，用 Where 提問並整個拿掉；助動詞用 does，reads 還原為 read，受詞 comic books 保留。"
+      },
+      {
+        id: 4,
+        track: "be",
+        whWord: "When",
+        beforeBlank: "Amy",
+        afterBlankBeforeTarget: "late for school",
+        targetText: "every Monday",
+        afterTarget: ".",
+        step1Answer: "is",
+        step1Accepted: ["is"],
+        step1Hint: "late（遲到的）是形容詞，沒有動作！主詞 Amy 是單數，Be 動詞要用哪一個？",
+        step1Explanation: "late 是形容詞，沒有動作，使用 Be 動詞；主詞 Amy 是單數，故填 is。",
+        step2PromptPrefix: "When",
+        step2Answer: "When is Amy late for school?",
+        step2Accepted: [
+          "when is amy late for school",
+          "is amy late for school"
+        ],
+        step2Hint: "小心「王不見王」！這句沒有一般動詞，不要寫 When does Amy late...，直接把 is 搬到 Amy 前面，保留 late for school。",
+        step2Explanation: "問時間用 When；句中是 Be 動詞 is，直接移到主詞 Amy 前面，保留 late for school，拿掉時間 every Monday。"
+      },
+      {
+        id: 5,
+        track: "action",
+        whWord: "When",
+        beforeBlank: "They",
+        afterBlankBeforeTarget: "tennis",
+        targetText: "on Sunday morning",
+        afterTarget: ".",
+        step1Answer: "play",
+        step1Accepted: ["play"],
+        step1Hint: "tennis（網球）是運動受詞，這是打球的動作！主詞 They 是複數，一般動詞要用原形還是加 -s？",
+        step1Explanation: "主詞 They 是複數，一般動詞 play 維持原形 play。",
+        step2PromptPrefix: "When",
+        step2Answer: "When do they play tennis?",
+        step2Accepted: [
+          "when do they play tennis",
+          "do they play tennis"
+        ],
+        step2Hint: "問時間用 When；主詞 They 是複數，助動詞用 do，動詞 play 維持原形，保留 tennis，拿掉 on Sunday morning。",
+        step2Explanation: "問時間用 When；複數主詞 They 搭配助動詞 do，動詞用原形 play，受詞 tennis 保留，時間片語 on Sunday morning 拿掉。"
+      },
+      {
+        id: 6,
+        track: "be",
+        whWord: "What color",
+        beforeBlank: "Your new bike",
+        afterBlankBeforeTarget: "",
+        targetText: "red and black",
+        afterTarget: ".",
+        step1Answer: "is",
+        step1Accepted: ["is"],
+        step1Hint: "red and black 是顏色描述，沒有動作！主詞 Your new bike 是單數，Be 動詞要用哪一個？",
+        step1Explanation: "red and black 是顏色描述，沒有動作，使用 Be 動詞；主詞 Your new bike 為單數，故填 is。",
+        step2PromptPrefix: "What color",
+        step2Answer: "What color is your new bike?",
+        step2Accepted: [
+          "what color is your new bike",
+          "is your new bike"
+        ],
+        step2Hint: "題目開頭是 What color，句中有 Be 動詞 is，直接把 is 放到主詞 your new bike 前面。",
+        step2Explanation: "問顏色用 What color；肯定句有 Be 動詞 is，直接搬到主詞 your new bike 前面，拿掉顏色 red and black。"
+      },
+      {
+        id: 7,
+        track: "action",
+        whWord: "What",
+        beforeBlank: "Ben",
+        afterBlankBeforeTarget: "",
+        targetText: "milk",
+        afterTarget: "every morning.",
+        step1Answer: "drinks",
+        step1Accepted: ["drinks"],
+        step1Hint: "milk（牛奶）是喝的東西，這是動作！主詞 Ben 是第三人稱單數，動詞要加 -s。",
+        step1Explanation: "主詞 Ben 是第三人稱單數，搭配動作動詞 drink 需加 -s 變成 drinks。",
+        step2PromptPrefix: "What",
+        step2Answer: "What does Ben drink every morning?",
+        step2Accepted: [
+          "what does ben drink every morning",
+          "does ben drink every morning"
+        ],
+        step2Hint: "問喝什麼用 What；Ben 是三單，助動詞用 does，drinks 要還原成原形 drink，every morning 留在句尾。",
+        step2Explanation: "問事物用 What；主詞 Ben 為三單，請出助動詞 does，drinks 還原為 drink，拿掉 milk 後保留 every morning。"
+      },
+      {
+        id: 8,
+        track: "be",
+        whWord: "How",
+        beforeBlank: "The students",
+        afterBlankBeforeTarget: "",
+        targetText: "nervous",
+        afterTarget: "before the test.",
+        step1Answer: "are",
+        step1Accepted: ["are"],
+        step1Hint: "nervous（緊張的）是情緒形容詞，沒有動作！主詞 The students 是複數，Be 動詞要用哪一個？",
+        step1Explanation: "nervous 是形容詞，沒有動作，使用 Be 動詞；主詞 The students 為複數，故填 are。",
+        step2PromptPrefix: "How",
+        step2Answer: "How are the students before the test?",
+        step2Accepted: [
+          "how are the students before the test",
+          "are the students before the test"
+        ],
+        step2Hint: "nervous 是狀態形容詞，句子裡用 Be 動詞 are，直接把 are 移到 the students 前面，保留 before the test。",
+        step2Explanation: "問狀態用 How；句中是 Be 動詞 are，直接移到主詞 the students 前面，拿掉 nervous 後保留 before the test。"
+      },
+      {
+        id: 9,
+        track: "action",
+        whWord: "When",
+        beforeBlank: "You",
+        afterBlankBeforeTarget: "movies",
+        targetText: "on Friday night",
+        afterTarget: ".",
+        step1Answer: "watch",
+        step1Accepted: ["watch"],
+        step1Hint: "movies（電影）是觀看的受詞，這是動作！主詞是 You，一般動詞用原形。",
+        step1Explanation: "主詞 You 為第二人稱，一般動詞 watch 維持原形 watch。",
+        step2PromptPrefix: "When",
+        step2Answer: "When do you watch movies?",
+        step2Accepted: [
+          "when do you watch movies",
+          "do you watch movies"
+        ],
+        step2Hint: "問時間用 When；主詞是 you，助動詞用 do，動詞 watch 維持原形，受詞 movies 保留，拿掉 on Friday night。",
+        step2Explanation: "問時間用 When；主詞 you 搭配助動詞 do，動詞用原形 watch，受詞 movies 保留，拿掉時間片語 on Friday night。"
+      },
+      {
+        id: 10,
+        track: "be",
+        whWord: "How",
+        beforeBlank: "That blue bag",
+        afterBlankBeforeTarget: "",
+        targetText: "heavy",
+        afterTarget: ".",
+        step1Answer: "is",
+        step1Accepted: ["is"],
+        step1Hint: "heavy（重的）是形容詞，沒有動作！主詞 That blue bag 是單數，Be 動詞要用哪一個？",
+        step1Explanation: "heavy 是形容詞，沒有動作，使用 Be 動詞；主詞 That blue bag 為單數，故填 is。",
+        step2PromptPrefix: "How",
+        step2Answer: "How is that blue bag?",
+        step2Accepted: [
+          "how is that blue bag",
+          "is that blue bag"
+        ],
+        step2Hint: "heavy 是形容詞，這句沒有一般動詞！直接把 Be 動詞 is 搬到 that blue bag 前面。",
+        step2Explanation: "問狀態／程度用 How；句中是 Be 動詞 is，直接搬到主詞 that blue bag 前面，拿掉形容詞 heavy。"
+      }
+    ];
+
+    /**
+     * Application State
+     */
+    function createInitialState() {
+      const map = {};
+      EXERCISES.forEach((ex) => {
+        map[ex.id] = {
+          step1Input: "",
+          step1Status: "unanswered", // 'unanswered' | 'correct' | 'incorrect' | 'revealed'
+          step1Message: "",
+          step1HintOpen: false,
+          step2Input: "",
+          step2Status: "unanswered", // 'unanswered' | 'correct' | 'incorrect' | 'revealed'
+          step2Message: "",
+          step2HintOpen: false
+        };
+      });
+      return map;
+    }
+
+    let currentIndex = 0;
+    let showAllMode = false;
+    let rulesOpen = true;
+    let crossedVerbs = new Set();
+    let itemState = createInitialState();
+
+    /**
+     * Normalize user input (case-insensitive, trim trailing punctuation, collapse spaces)
+     */
+    function normalize(str) {
+      return (str || "")
+        .toLowerCase()
+        .replace(/[?.!]+$/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    /**
+     * Escape HTML special chars
+     */
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    /**
+     * Render clickable Word Bank chips (neutral styling, clean base verbs only)
+     */
+    function renderWordBank() {
+      const container = document.getElementById("word-bank-container");
+      container.innerHTML = "";
+
+      WORD_BANK.forEach((item) => {
+        const isCrossed = crossedVerbs.has(item.id);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("aria-pressed", String(isCrossed));
+
+        btn.className = isCrossed
+          ? "px-4 py-2 rounded-xl border-2 border-slate-300 bg-slate-100 text-slate-400 font-en text-base sm:text-lg font-bold line-through decoration-2 decoration-slate-500 opacity-75 transition cursor-pointer select-none"
+          : "px-4 py-2 rounded-xl border-2 border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100 text-slate-800 font-en text-base sm:text-lg font-bold transition cursor-pointer select-none active:scale-[0.98]";
+
+        btn.textContent = item.label;
+        btn.addEventListener("click", () => {
+          if (crossedVerbs.has(item.id)) {
+            crossedVerbs.delete(item.id);
+          } else {
+            crossedVerbs.add(item.id);
+          }
+          renderWordBank();
+        });
+
+        container.appendChild(btn);
+      });
+    }
+
+    /**
+     * Render #1 through #10 neutral pills and overall progress bar
+     */
+    function renderNavigation() {
+      const pillsContainer = document.getElementById("question-pills");
+      pillsContainer.innerHTML = "";
+
+      let completedCount = 0;
+
+      EXERCISES.forEach((ex, idx) => {
+        const st = itemState[ex.id];
+        const s1Done = st.step1Status === "correct" || st.step1Status === "revealed";
+        const s2Done = st.step2Status === "correct" || st.step2Status === "revealed";
+        const isCompleted = s1Done && s2Done;
+        if (isCompleted) completedCount++;
+
+        const isActive = !showAllMode && idx === currentIndex;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("aria-label", `第 ${ex.id} 題`);
+
+        let cls =
+          "py-2.5 px-2 rounded-xl border-2 text-sm sm:text-base font-en font-extrabold transition cursor-pointer flex items-center justify-center gap-1 ";
+
+        if (isCompleted) {
+          cls += "bg-emerald-50 border-emerald-400 text-emerald-800 hover:bg-emerald-100 ";
+        } else if (s1Done || s2Done) {
+          cls += "bg-amber-50 border-amber-300 text-amber-800 hover:bg-amber-100 ";
+        } else {
+          cls += "bg-white border-slate-300 text-slate-700 hover:bg-slate-50 ";
+        }
+
+        if (isActive) {
+          cls += "ring-3 ring-indigo-500 border-indigo-600 shadow-sm ";
+        }
+
+        btn.className = cls;
+        // Strictly #1..#10 + optional checkmark icon — NO track labels!
+        btn.innerHTML = isCompleted
+          ? `<span>#${ex.id}</span><span class="text-emerald-600 text-xs sm:text-sm">✓</span>`
+          : `<span>#${ex.id}</span>`;
+
+        btn.addEventListener("click", () => {
+          currentIndex = idx;
+          if (showAllMode) {
+            renderAll();
+            const targetCard = document.getElementById(`question-card-${ex.id}`);
+            if (targetCard) {
+              targetCard.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          } else {
+            renderAll();
+          }
+        });
+
+        pillsContainer.appendChild(btn);
+      });
+
+      const pct = Math.round((completedCount / EXERCISES.length) * 100);
+      document.getElementById("progress-bar").style.width = `${pct}%`;
+      document.getElementById("progress-pill").textContent = `${completedCount} / ${EXERCISES.length} 完成`;
+
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtn = document.getElementById("next-btn");
+      prevBtn.disabled = showAllMode || currentIndex === 0;
+      nextBtn.disabled = showAllMode || currentIndex === EXERCISES.length - 1;
+
+      const viewModeBtn = document.getElementById("view-mode-btn");
+      viewModeBtn.textContent = showAllMode ? "單題專注模式 Focus" : "全部展開 Show All";
+
+      const banner = document.getElementById("all-complete-banner");
+      if (completedCount === EXERCISES.length) {
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
+    /**
+     * Build Step (1) sentence HTML with blank and underlined target phrase (no parenthetical verb hints)
+     */
+    function buildStep1Sentence(ex, st) {
+      const solved = st.step1Status === "correct" || st.step1Status === "revealed";
+      const blankSlot = solved
+        ? `<span class="font-bold text-emerald-700 underline decoration-emerald-500 decoration-2 underline-offset-4 px-1">${escapeHTML(st.step1Input.trim() || ex.step1Answer)}</span>`
+        : `<span class="inline-block min-w-[5.5rem] text-center border-b-2 border-slate-800 px-2 text-slate-400">______</span>`;
+
+      const middlePart = ex.afterBlankBeforeTarget
+        ? ` <span>${escapeHTML(ex.afterBlankBeforeTarget)}</span> `
+        : " ";
+
+      const endPart = ex.afterTarget ? ` <span>${escapeHTML(ex.afterTarget)}</span>` : "";
+
+      return `<span>${escapeHTML(ex.beforeBlank)}</span>${blankSlot}${middlePart}<span class="target-underline">${escapeHTML(ex.targetText)}</span>${endPart}`;
+    }
+
+    /**
+     * Build a single Exercise Card element (with strictly neutral header: 第 X 題 / Question X)
+     */
+    function createExerciseCard(ex) {
+      const st = itemState[ex.id];
+      const card = document.createElement("article");
+      card.id = `question-card-${ex.id}`;
+      card.className = "bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden fade-in";
+
+      // Step 1 visual states
+      let s1BadgeCls = "bg-slate-200 text-slate-600";
+      let s1BadgeText = "尚未作答";
+      let s1BoxCls = "border-slate-200 bg-slate-50/60";
+      let s1FeedbackHTML = "";
+
+      if (st.step1Status === "correct") {
+        s1BadgeCls = "bg-emerald-100 text-emerald-800";
+        s1BadgeText = "✓ 正確";
+        s1BoxCls = "border-emerald-300 bg-emerald-50/40";
+        s1FeedbackHTML = `<div class="mt-3.5 rounded-xl p-4 text-sm sm:text-base bg-emerald-50 border border-emerald-200 text-emerald-950 fade-in"><span class="font-bold">✓ 正確！</span>${escapeHTML(st.step1Message)}</div>`;
+      } else if (st.step1Status === "revealed") {
+        s1BadgeCls = "bg-indigo-100 text-indigo-800";
+        s1BadgeText = "已顯示答案";
+        s1BoxCls = "border-indigo-200 bg-indigo-50/30";
+        s1FeedbackHTML = `<div class="mt-3.5 rounded-xl p-4 text-sm sm:text-base bg-indigo-50 border border-indigo-200 text-indigo-950 fade-in"><div class="font-bold mb-1">參考答案：<span class="font-en underline">${escapeHTML(ex.step1Answer)}</span></div><div>${escapeHTML(ex.step1Explanation)}</div></div>`;
+      } else if (st.step1Status === "incorrect") {
+        s1BadgeCls = "bg-rose-100 text-rose-800";
+        s1BadgeText = "再試一次";
+        s1BoxCls = "border-rose-300 bg-rose-50/30";
+        s1FeedbackHTML = `<div class="mt-3.5 rounded-xl p-4 text-sm sm:text-base bg-rose-50 border border-rose-200 text-rose-950 fade-in"><span class="font-bold">✕ 診斷提醒：</span>${escapeHTML(st.step1Message)}</div>`;
+      }
+
+      // Step 2 visual states
+      let s2BadgeCls = "bg-slate-200 text-slate-600";
+      let s2BadgeText = "尚未作答";
+      let s2BoxCls = "border-slate-200 bg-slate-50/60";
+      let s2FeedbackHTML = "";
+
+      if (st.step2Status === "correct") {
+        s2BadgeCls = "bg-emerald-100 text-emerald-800";
+        s2BadgeText = "✓ 正確";
+        s2BoxCls = "border-emerald-300 bg-emerald-50/40";
+        s2FeedbackHTML = `<div class="mt-3.5 rounded-xl p-4 text-sm sm:text-base bg-emerald-50 border border-emerald-200 text-emerald-950 fade-in"><div class="font-bold mb-1">✓ 問句正確！<span class="font-en ml-1">${escapeHTML(ex.step2Answer)}</span></div><div>${escapeHTML(st.step2Message)}</div></div>`;
+      } else if (st.step2Status === "revealed") {
+        s2BadgeCls = "bg-indigo-100 text-indigo-800";
+        s2BadgeText = "已顯示答案";
+        s2BoxCls = "border-indigo-200 bg-indigo-50/30";
+        s2FeedbackHTML = `<div class="mt-3.5 rounded-xl p-4 text-sm sm:text-base bg-indigo-50 border border-indigo-200 text-indigo-950 fade-in"><div class="font-bold mb-1">參考問句：<span class="font-en underline">${escapeHTML(ex.step2Answer)}</span></div><div>${escapeHTML(ex.step2Explanation)}</div></div>`;
+      } else if (st.step2Status === "incorrect") {
+        s2BadgeCls = "bg-rose-100 text-rose-800";
+        s2BadgeText = "再試一次";
+        s2BoxCls = "border-rose-300 bg-rose-50/30";
+        s2FeedbackHTML = `<div class="mt-3.5 rounded-xl p-4 text-sm sm:text-base bg-rose-50 border border-rose-200 text-rose-950 fade-in"><span class="font-bold">✕ 診斷提醒：</span>${escapeHTML(st.step2Message)}</div>`;
+      }
+
+      card.innerHTML = `
+        <!-- Strictly Neutral Card Header: NO track labels -->
+        <div class="px-5 sm:px-7 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="px-3.5 py-1 rounded-lg bg-slate-900 text-white text-sm sm:text-base font-extrabold">
+              第 ${ex.id} 題 / Question ${ex.id}
+            </span>
+          </div>
+          <span class="text-xs sm:text-sm font-semibold text-slate-500">
+            ${ex.id} / ${EXERCISES.length}
+          </span>
+        </div>
+
+        <div class="p-5 sm:p-7 space-y-6">
+          <!-- Step 1 -->
+          <div class="rounded-2xl border-2 ${s1BoxCls} p-4 sm:p-6 transition-colors">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-900 text-white text-sm font-extrabold">1</span>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-800">
+                  步驟 (1)：從 Word Bank 選擇動詞並填入正確形式
+                </h3>
+              </div>
+              <span class="text-xs sm:text-sm font-bold px-2.5 py-1 rounded-full ${s1BadgeCls}">
+                ${s1BadgeText}
+              </span>
+            </div>
+
+            <div class="text-xl sm:text-2xl font-en leading-relaxed text-slate-900 bg-white rounded-xl border border-slate-200 p-4 mb-4">
+              ${buildStep1Sentence(ex, st)}
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+              <input
+                type="text"
+                data-role="step1-input"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                value="${escapeHTML(st.step1Input)}"
+                placeholder="輸入動詞（例如：eats / are）..."
+                class="flex-1 px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none text-lg sm:text-xl font-en font-semibold bg-white text-slate-900 transition"
+              />
+              <button
+                type="button"
+                data-role="step1-check"
+                class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.99] text-white text-base font-bold transition cursor-pointer shadow-sm shrink-0"
+              >
+                檢查 Check
+              </button>
+              <button
+                type="button"
+                data-role="step1-hint"
+                class="px-4 py-3 rounded-xl bg-amber-100 hover:bg-amber-200 active:scale-[0.99] text-amber-900 border border-amber-300 text-sm sm:text-base font-bold transition cursor-pointer shrink-0"
+              >
+                💡 提示 Hint
+              </button>
+              <button
+                type="button"
+                data-role="step1-reveal"
+                class="px-4 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 active:scale-[0.99] text-slate-800 border border-slate-300 text-sm sm:text-base font-bold transition cursor-pointer shrink-0"
+              >
+                👀 看答案 Answer
+              </button>
+            </div>
+
+            ${
+              st.step1HintOpen
+                ? `<div class="mt-3.5 rounded-xl bg-amber-50 border border-amber-300 p-4 text-sm sm:text-base text-amber-950 leading-relaxed fade-in"><span class="font-bold">💡 提示：</span>${escapeHTML(ex.step1Hint)}</div>`
+                : ""
+            }
+            ${s1FeedbackHTML}
+          </div>
+
+          <!-- Step 2 -->
+          <div class="rounded-2xl border-2 ${s2BoxCls} p-4 sm:p-6 transition-colors">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-900 text-white text-sm font-extrabold">2</span>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-800">
+                  步驟 (2)：依畫線部分，改寫成完整的 Wh- 問句
+                </h3>
+              </div>
+              <span class="text-xs sm:text-sm font-bold px-2.5 py-1 rounded-full ${s2BadgeCls}">
+                ${s2BadgeText}
+              </span>
+            </div>
+
+            <div class="text-lg sm:text-xl font-en text-slate-900 bg-white rounded-xl border border-slate-200 p-4 mb-4">
+              <span class="font-bold text-slate-500 mr-2">(2)</span>
+              <span>${escapeHTML(ex.step2PromptPrefix)} ____________________________________?</span>
+              <span class="ml-2 inline-block text-sm font-sans font-semibold text-slate-500">
+                （針對畫線部分 <span class="font-en font-bold text-indigo-700">${escapeHTML(ex.targetText)}</span> 提問）
+              </span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+              <input
+                type="text"
+                data-role="step2-input"
+                autocomplete="off"
+                autocapitalize="sentences"
+                spellcheck="false"
+                value="${escapeHTML(st.step2Input)}"
+                placeholder="輸入完整問句（可輸入完整句子或接續 ${escapeHTML(ex.step2PromptPrefix)} 後面的部分）..."
+                class="flex-1 px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none text-lg sm:text-xl font-en font-medium bg-white text-slate-900 transition"
+              />
+              <button
+                type="button"
+                data-role="step2-check"
+                class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white text-base font-bold transition cursor-pointer shadow-sm shrink-0"
+              >
+                檢查 Check
+              </button>
+              <button
+                type="button"
+                data-role="step2-hint"
+                class="px-4 py-3 rounded-xl bg-amber-100 hover:bg-amber-200 active:scale-[0.99] text-amber-900 border border-amber-300 text-sm sm:text-base font-bold transition cursor-pointer shrink-0"
+              >
+                💡 提示 Hint
+              </button>
+              <button
+                type="button"
+                data-role="step2-reveal"
+                class="px-4 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 active:scale-[0.99] text-slate-800 border border-slate-300 text-sm sm:text-base font-bold transition cursor-pointer shrink-0"
+              >
+                👀 看答案 Answer
+              </button>
+            </div>
+
+            ${
+              st.step2HintOpen
+                ? `<div class="mt-3.5 rounded-xl bg-amber-50 border border-amber-300 p-4 text-sm sm:text-base text-amber-950 leading-relaxed fade-in"><span class="font-bold">💡 提示：</span>${escapeHTML(ex.step2Hint)}</div>`
+                : ""
+            }
+            ${s2FeedbackHTML}
+          </div>
+        </div>
+      `;
+
+      // Attach listeners for this card
+      const s1InputEl = card.querySelector('[data-role="step1-input"]');
+      const s2InputEl = card.querySelector('[data-role="step2-input"]');
+
+      s1InputEl.addEventListener("input", (e) => {
+        itemState[ex.id].step1Input = e.target.value;
+      });
+      s1InputEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          checkStep1(ex);
+        }
+      });
+
+      card.querySelector('[data-role="step1-check"]').addEventListener("click", () => checkStep1(ex));
+      card.querySelector('[data-role="step1-hint"]').addEventListener("click", () => {
+        itemState[ex.id].step1HintOpen = !itemState[ex.id].step1HintOpen;
+        renderAll();
+      });
+      card.querySelector('[data-role="step1-reveal"]').addEventListener("click", () => {
+        itemState[ex.id].step1Input = ex.step1Answer;
+        itemState[ex.id].step1Status = "revealed";
+        itemState[ex.id].step1Message = ex.step1Explanation;
+        renderAll();
+      });
+
+      s2InputEl.addEventListener("input", (e) => {
+        itemState[ex.id].step2Input = e.target.value;
+      });
+      s2InputEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          checkStep2(ex);
+        }
+      });
+
+      card.querySelector('[data-role="step2-check"]').addEventListener("click", () => checkStep2(ex));
+      card.querySelector('[data-role="step2-hint"]').addEventListener("click", () => {
+        itemState[ex.id].step2HintOpen = !itemState[ex.id].step2HintOpen;
+        renderAll();
+      });
+      card.querySelector('[data-role="step2-reveal"]').addEventListener("click", () => {
+        itemState[ex.id].step2Input = ex.step2Answer;
+        itemState[ex.id].step2Status = "revealed";
+        itemState[ex.id].step2Message = ex.step2Explanation;
+        renderAll();
+      });
+
+      return card;
+    }
+
+    /**
+     * Diagnostic checking for Step (1)
+     */
+    function checkStep1(ex) {
+      try {
+        const st = itemState[ex.id];
+        const cleaned = normalize(st.step1Input);
+
+        if (!cleaned) {
+          st.step1Status = "incorrect";
+          st.step1Message = "請先從上方的 Word Bank 挑選一個動詞，依主詞變化後填入空格。";
+          renderAll();
+          return;
+        }
+
+        const isCorrect = ex.step1Accepted.some((ans) => normalize(ans) === cleaned);
+
+        if (isCorrect) {
+          st.step1Status = "correct";
+          st.step1Message = ex.step1Explanation;
+        } else {
+          st.step1Status = "incorrect";
+          const isBeAttempt = ["be", "am", "is", "are"].includes(cleaned);
+          const isActionAttempt = ["drink", "drinks", "eat", "eats", "play", "plays", "read", "reads", "watch", "watches"].includes(cleaned);
+
+          if (ex.track === "action" && isBeAttempt) {
+            st.step1Message = `這句有具體動作受詞（${ex.afterBlankBeforeTarget || ex.targetText}），不能用 Be 動詞！請從 Word Bank 選一般動詞並注意三單變化。`;
+          } else if (ex.track === "be" && isActionAttempt) {
+            st.step1Message = `這句描述的是狀態或形容詞（沒有動作），不能用一般動詞，請使用 Be 動詞（is / are）！`;
+          } else if (cleaned === "be") {
+            st.step1Message = "方向對了，這題要用 Be 動詞！但現在簡單式必須依主詞單複數變化成 is 或 are，不能直接填 be。";
+          } else if (ex.track === "action" && cleaned === ex.step1Answer.replace(/s$/, "")) {
+            st.step1Message = "動詞選對了！但主詞是第三人稱單數，記得要在動詞字尾加上 -s 喔。";
+          } else {
+            st.step1Message = "請再檢查主詞單複數與 Word Bank 裡的動詞，確認要用「Be 動詞（is / are）」還是「一般動詞變化」。";
+          }
+        }
+
+        renderAll();
+      } catch (err) {
+        console.error("Step 1 check error:", err);
+      }
+    }
+
+    /**
+     * Diagnostic checking for Step (2)
+     */
+    function checkStep2(ex) {
+      try {
+        const st = itemState[ex.id];
+        const raw = st.step2Input.trim();
+        const cleaned = normalize(raw);
+
+        if (!cleaned) {
+          st.step2Status = "incorrect";
+          st.step2Message = `請輸入完整的 Wh- 問句（以 ${ex.step2PromptPrefix} 開頭）。`;
+          renderAll();
+          return;
+        }
+
+        const isCorrect = ex.step2Accepted.some((ans) => normalize(ans) === cleaned);
+
+        if (isCorrect) {
+          st.step2Status = "correct";
+          st.step2Message = ex.step2Explanation;
+        } else {
+          st.step2Status = "incorrect";
+          const hasBe = /\b(am|is|are)\b/.test(cleaned);
+          const hasDoDoes = /\b(do|does|don't|doesn't)\b/.test(cleaned);
+          const hasUnrevertedVerb = /\b(eats|reads|plays|drinks|watches)\b/.test(cleaned);
+          const targetWords = normalize(ex.targetText);
+
+          if (ex.track === "action" && hasBe) {
+            st.step2Message = "「王不見王」！一般動詞造 Wh- 問句不能放 is / are，要請出助動詞 do / does，並把後面動詞還原成原形。";
+          } else if (ex.track === "be" && hasDoDoes) {
+            st.step2Message = "這句是形容詞／狀態句（Be 動詞句型），不需要請出 do / does！直接把 is 或 are 搬到主詞前面即可。";
+          } else if (ex.track === "action" && hasDoDoes && hasUnrevertedVerb) {
+            st.step2Message = "已經請出助動詞 does 了，後面的動詞一定要「打回原形」（去掉 -s）喔！";
+          } else if (targetWords && cleaned.includes(targetWords)) {
+            st.step2Message = `畫線部分「${ex.targetText}」就是我們要問的答案，改寫成問句時要記得把它拿掉喔！`;
+          } else {
+            st.step2Message = "請再對照第 (1) 句：確認助動詞（do / does）或 Be 動詞（is / are）位置、動詞是否還原，以及畫線部分是否已拿掉。";
+          }
+        }
+
+        renderAll();
+      } catch (err) {
+        console.error("Step 2 check error:", err);
+      }
+    }
+
+    /**
+     * Render exercise cards (either active single card or all 10 cards)
+     */
+    function renderCards() {
+      const container = document.getElementById("cards-container");
+      container.innerHTML = "";
+
+      if (showAllMode) {
+        EXERCISES.forEach((ex) => {
+          container.appendChild(createExerciseCard(ex));
+        });
+      } else {
+        container.appendChild(createExerciseCard(EXERCISES[currentIndex]));
+      }
+    }
+
+    /**
+     * Master render
+     */
+    function renderAll() {
+      renderWordBank();
+      renderNavigation();
+      renderCards();
+    }
+
+    /**
+     * Initialize global listeners
+     */
+    function init() {
+      document.getElementById("toggle-rules-btn").addEventListener("click", (e) => {
+        rulesOpen = !rulesOpen;
+        const banner = document.getElementById("rules-banner");
+        if (rulesOpen) {
+          banner.classList.remove("hidden");
+          e.target.textContent = "收合文法提示 ▲";
+          e.target.setAttribute("aria-expanded", "true");
+        } else {
+          banner.classList.add("hidden");
+          e.target.textContent = "展開文法提示 ▼";
+          e.target.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      document.getElementById("clear-strikethrough-btn").addEventListener("click", () => {
+        crossedVerbs.clear();
+        renderWordBank();
+      });
+
+      document.getElementById("view-mode-btn").addEventListener("click", () => {
+        showAllMode = !showAllMode;
+        renderAll();
+      });
+
+      document.getElementById("prev-btn").addEventListener("click", () => {
+        if (!showAllMode && currentIndex > 0) {
+          currentIndex--;
+          renderAll();
+        }
+      });
+
+      document.getElementById("next-btn").addEventListener("click", () => {
+        if (!showAllMode && currentIndex < EXERCISES.length - 1) {
+          currentIndex++;
+          renderAll();
+        }
+      });
+
+      document.getElementById("reset-all-btn").addEventListener("click", () => {
+        itemState = createInitialState();
+        crossedVerbs.clear();
+        currentIndex = 0;
+        renderAll();
+      });
+
+      renderAll();
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
