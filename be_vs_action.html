@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>現在簡單式 be 動詞 vs. 一般動詞 基礎結構練習（20 題）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    .strike-word {
+      text-decoration: line-through;
+      opacity: 0.45;
+      background-color: #e2e8f0 !important;
+      color: #64748b !important;
+      border-color: #cbd5e1 !important;
+    }
+
+    @keyframes subtleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    .shake-feedback {
+      animation: subtleShake 0.25s ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Dark Top Hero & Grammar Reference Bar -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 shadow-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 mb-2">
+            <span>國二英文</span>
+            <span>•</span>
+            <span>Zoom 互動練習</span>
+            <span>•</span>
+            <span>Be-Verb vs. Action Verb</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">
+            be 動詞 vs. 一般動詞 基礎結構練習（20 題）
+          </h1>
+        </div>
+
+        <!-- Status Counter, Grammar Toggle & Reset All -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div id="progress-badge" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-sm font-semibold">
+            0 / 20 完成
+          </div>
+          <button
+            id="toggle-grammar-btn"
+            type="button"
+            onclick="toggleGrammarBox()"
+            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-sm font-medium transition cursor-pointer"
+          >
+            文法提示 ▲
+          </button>
+          <button
+            id="reset-all-btn"
+            type="button"
+            onclick="resetAllPractice()"
+            class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+          >
+            全部重設 Reset All
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Concise Two-Track Grammar Reminder -->
+      <div id="grammar-box" class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3.5 transition-all">
+        <div class="rounded-xl bg-slate-800/90 border border-slate-700/90 p-4">
+          <div class="text-sm font-bold text-amber-300 mb-1.5">
+            ① 沒有動作（狀態／形容詞／地點）
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            直接用 <span class="text-white font-semibold">am / is / are</span>（<span class="font-mono text-amber-200">I → am</span>，<span class="font-mono text-amber-200">He / She / It / 單數 → is</span>，<span class="font-mono text-amber-200">You / We / They / 複數 → are</span>）。<span class="text-rose-300 font-semibold">不可再加任何一般動詞</span>。
+          </p>
+        </div>
+        <div class="rounded-xl bg-slate-800/90 border border-slate-700/90 p-4">
+          <div class="text-sm font-bold text-sky-300 mb-1.5">
+            ② 有動作（做某件事）
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            直接用<span class="text-white font-semibold">一般動詞</span>！（<span class="font-mono text-sky-200">I / You / We / They / 複數 → 原形</span>，<span class="font-mono text-sky-200">He / She / It / 單數 → 字尾加 -s / -es</span>）。<span class="text-rose-300 font-semibold">絕不在一般動詞前加 am / is / are</span>（不可寫 <span class="font-mono text-rose-200">He is spend</span>）。
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+    <!-- Sticky Centralized Word Bank -->
+    <section class="sticky top-3 z-30 bg-white/95 backdrop-blur-xs rounded-2xl border-2 border-indigo-100 shadow-md p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-1 rounded-md bg-indigo-600 text-white text-xs font-bold tracking-wider uppercase">
+            WORD BANK
+          </span>
+          <span class="text-sm sm:text-base font-bold text-slate-800">
+            動詞原形字庫（Base Verbs）
+          </span>
+          <span class="text-xs text-slate-500 hidden sm:inline">
+            — 點擊單字可加上或取消刪除線；先判斷「有沒有動作」再自行變化填入。
+          </span>
+        </div>
+        <button
+          type="button"
+          onclick="clearStrikethroughs()"
+          class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 text-xs font-semibold transition cursor-pointer"
+        >
+          清除畫線
+        </button>
+      </div>
+
+      <!-- 12 Core Base Verbs Only (No counts, no inflected forms) -->
+      <div id="wordbank-container" class="flex flex-wrap gap-2.5"></div>
+    </section>
+
+    <!-- Question Navigation Bar -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-3">
+        <div class="text-sm font-semibold text-slate-700">
+          題號選擇 <span class="text-xs font-normal text-slate-500">（完成題目後顯示 ✓）</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="view-mode-btn"
+            type="button"
+            onclick="toggleViewMode()"
+            class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-semibold transition cursor-pointer"
+          >
+            全部展開 Show All
+          </button>
+          <button
+            type="button"
+            onclick="stepQuestion(-1)"
+            class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-medium transition cursor-pointer"
+          >
+            ← 上一題
+          </button>
+          <button
+            type="button"
+            onclick="stepQuestion(1)"
+            class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-medium transition cursor-pointer"
+          >
+            下一題 →
+          </button>
+        </div>
+      </div>
+
+      <!-- #1 to #20 Pills -->
+      <div id="question-pills" class="grid grid-cols-5 sm:grid-cols-10 gap-2"></div>
+    </section>
+
+    <!-- Questions Stage -->
+    <section id="questions-stage" class="space-y-4"></section>
+
+    <!-- Completion Summary Card -->
+    <section id="completion-card" class="hidden bg-emerald-50 border border-emerald-300 rounded-2xl p-6 text-center shadow-sm">
+      <h3 class="text-lg font-bold text-emerald-900 mb-1">已完成全部 20 題基礎結構練習！</h3>
+      <p class="text-sm text-emerald-800">
+        建議請學生將這 20 句完整句子大聲朗讀一遍，把「沒有動作配 am / is / are、有動作配一般動詞且自己決定是否加 -s / -es」的反應練成習慣。
+      </p>
+    </section>
+  </main>
+
+  <script>
+    // 12 Base Verbs in Word Bank (alphabetical after "be", no counts, no inflected forms)
+    const WORD_BANK_VERBS = [
+      "be",
+      "cook",
+      "dance",
+      "drink",
+      "eat",
+      "play",
+      "read",
+      "sing",
+      "spend",
+      "study",
+      "take",
+      "watch"
+    ];
+
+    const BE_FORMS = ["am", "is", "are"];
+    const ACTION_ROOTS = {
+      cook: { base: "cook", third: "cooks", ing: "cooking" },
+      dance: { base: "dance", third: "dances", ing: "dancing" },
+      drink: { base: "drink", third: "drinks", ing: "drinking" },
+      eat: { base: "eat", third: "eats", ing: "eating" },
+      play: { base: "play", third: "plays", ing: "playing" },
+      read: { base: "read", third: "reads", ing: "reading" },
+      sing: { base: "sing", third: "sings", ing: "singing" },
+      spend: { base: "spend", third: "spends", ing: "spending" },
+      study: { base: "study", third: "studies", ing: "studying" },
+      take: { base: "take", third: "takes", ing: "taking" },
+      watch: { base: "watch", third: "watches", ing: "watching" }
+    };
+
+    // Exact 20 Proofread Interleaved Questions
+    const QUESTIONS = [
+      {
+        id: 1,
+        zh: "他今天早上很累。",
+        before: "He",
+        after: "tired this morning.",
+        category: "be",
+        root: "be",
+        subjectType: "third_singular",
+        answer: "is",
+        hintText: "提示：tired（累的）是形容詞，句子「沒有動作」，主詞是單數 He。",
+        beWrongSubjectMsg: "⚠️ 方向對了！這句沒有動作需要 be 動詞，但主詞是單數 He，要寫成 is 喔！",
+        successMsg: "⭕️ 正確！tired 是形容詞，句子沒有動作，主詞 He 搭配 be 動詞 is。"
+      },
+      {
+        id: 2,
+        zh: "她每天搭公車去上學。",
+        before: "She",
+        after: "the bus to school every day.",
+        category: "action",
+        root: "take",
+        subjectType: "third_singular",
+        answer: "takes",
+        hintText: "提示：搭公車（take the bus）「有動作」，主詞 She 是第三人稱單數。",
+        successMsg: "⭕️ 正確！take the bus 有動作，主詞 She 是第三人稱單數，一般動詞字尾加 s（takes），不加 is！"
+      },
+      {
+        id: 3,
+        zh: "他們現在在圖書館裡。",
+        before: "They",
+        after: "in the library right now.",
+        category: "be",
+        root: "be",
+        subjectType: "plural_or_you",
+        answer: "are",
+        hintText: "提示：in the library（在圖書館裡）是地點，句子「沒有動作」，主詞是複數 They。",
+        beWrongSubjectMsg: "⚠️ 方向對了！這句沒有動作需要 be 動詞，但主詞是複數 They，要寫成 are 喔！",
+        successMsg: "⭕️ 正確！in the library 是地點（沒有動作），複數主詞 They 搭配 be 動詞 are。"
+      },
+      {
+        id: 4,
+        zh: "我每天晚上花 30 分鐘看書。",
+        before: "I",
+        after: "30 minutes reading every night.",
+        category: "action",
+        root: "spend",
+        subjectType: "first_singular",
+        answer: "spend",
+        hintText: "提示：花時間（spend）「有動作」，主詞是 I（第一人稱單數，不用加 s）。",
+        successMsg: "⭕️ 正確！spend 30 minutes reading 有動作，主詞 I 不是第三人稱單數，直接用原形 spend，不加 am！"
+      },
+      {
+        id: 5,
+        zh: "我媽媽在廚房裡很忙。",
+        before: "My mom",
+        after: "very busy in the kitchen.",
+        category: "be",
+        root: "be",
+        subjectType: "third_singular",
+        answer: "is",
+        hintText: "提示：busy（忙碌的）是形容詞，句子「沒有動作」，主詞 My mom 是單數。",
+        beWrongSubjectMsg: "⚠️ 方向對了！這句沒有動作需要 be 動詞，但主詞 My mom 是單數，要寫成 is 喔！",
+        successMsg: "⭕️ 正確！busy 是形容詞（沒有動作），單數主詞 My mom 搭配 be 動詞 is。"
+      },
+      {
+        id: 6,
+        zh: "Tom 每天晚上都讀英文。",
+        before: "Tom",
+        after: "English every evening.",
+        category: "action",
+        root: "study",
+        subjectType: "third_singular",
+        answer: "studies",
+        hintText: "提示：讀書（study）「有動作」，主詞 Tom 是第三人稱單數（字尾子音 + y 要去 y 加 ies）。",
+        successMsg: "⭕️ 正確！study English 有動作，主詞 Tom 是第三人稱單數，變化成 studies！"
+      },
+      {
+        id: 7,
+        zh: "我今天非常開心。",
+        before: "I",
+        after: "very happy today.",
+        category: "be",
+        root: "be",
+        subjectType: "first_singular",
+        answer: "am",
+        hintText: "提示：happy（開心的）是形容詞，句子「沒有動作」，主詞是 I。",
+        beWrongSubjectMsg: "⚠️ 方向對了！happy 是形容詞（沒有動作），但主詞是 I，專屬搭配 am 喔！",
+        successMsg: "⭕️ 正確！happy 是形容詞（沒有動作），主詞 I 專屬搭配 be 動詞 am。"
+      },
+      {
+        id: 8,
+        zh: "我們放學後一起打籃球。",
+        before: "We",
+        after: "basketball together after school.",
+        category: "action",
+        root: "play",
+        subjectType: "plural_or_you",
+        answer: "play",
+        hintText: "提示：打籃球（play basketball）「有動作」，主詞 We 是複數。",
+        successMsg: "⭕️ 正確！play basketball 有動作，主詞 We 是複數，一般動詞用原形 play，不加 s！"
+      },
+      {
+        id: 9,
+        zh: "那雙新鞋子很貴。",
+        before: "The new shoes",
+        after: "very expensive.",
+        category: "be",
+        root: "be",
+        subjectType: "plural_or_you",
+        answer: "are",
+        hintText: "提示：expensive（昂貴的）是形容詞，句子「沒有動作」，注意 shoes 是複數名詞。",
+        beWrongSubjectMsg: "⚠️ 方向對了！expensive 是形容詞（沒有動作），但 shoes 是複數，要寫成 are 喔！",
+        successMsg: "⭕️ 正確！expensive 是形容詞（沒有動作），複數主詞 The new shoes 搭配 be 動詞 are。"
+      },
+      {
+        id: 10,
+        zh: "我爸爸每天早上喝咖啡。",
+        before: "My dad",
+        after: "coffee every morning.",
+        category: "action",
+        root: "drink",
+        subjectType: "third_singular",
+        answer: "drinks",
+        hintText: "提示：喝咖啡（drink coffee）「有動作」，主詞 My dad 是第三人稱單數。",
+        successMsg: "⭕️ 正確！drink coffee 有動作，主詞 My dad 是第三人稱單數，一般動詞加 s（drinks）！"
+      },
+      {
+        id: 11,
+        zh: "Tina 每天晚上為我們煮晚餐。",
+        before: "Tina",
+        after: "dinner for us every night.",
+        category: "action",
+        root: "cook",
+        subjectType: "third_singular",
+        answer: "cooks",
+        hintText: "提示：煮晚餐（cook dinner）「有動作」，主詞 Tina 是第三人稱單數。",
+        successMsg: "⭕️ 正確！cook dinner 有動作，主詞 Tina 是第三人稱單數，一般動詞加 s（cooks），不加 is！"
+      },
+      {
+        id: 12,
+        zh: "他們放學後在音樂教室跳舞。",
+        before: "They",
+        after: "in the music room after school.",
+        category: "action",
+        root: "dance",
+        subjectType: "plural_or_you",
+        answer: "dance",
+        hintText: "提示：跳舞（dance）「有動作」，主詞 They 是複數。",
+        successMsg: "⭕️ 正確！dance 有動作，主詞 They 是複數，一般動詞用原形 dance，不加 are 也不加 s！"
+      },
+      {
+        id: 13,
+        zh: "Kevin 在音樂課唱得很好。",
+        before: "Kevin",
+        after: "very well in music class.",
+        category: "action",
+        root: "sing",
+        subjectType: "third_singular",
+        answer: "sings",
+        hintText: "提示：唱歌（sing）「有動作」，主詞 Kevin 是第三人稱單數。",
+        successMsg: "⭕️ 正確！sing 有動作，主詞 Kevin 是第三人稱單數，一般動詞加 s（sings）！"
+      },
+      {
+        id: 14,
+        zh: "你每個月花太多錢在遊戲上。",
+        before: "You",
+        after: "too much money on games every month.",
+        category: "action",
+        root: "spend",
+        subjectType: "plural_or_you",
+        answer: "spend",
+        hintText: "提示：花錢（spend money）「有動作」，主詞是 You（第二人稱，不用加 s）。",
+        successMsg: "⭕️ 正確！spend too much money 有動作，主詞 You 搭配原形 spend，前面不加 are！"
+      },
+      {
+        id: 15,
+        zh: "那個小男孩體育課後很餓。",
+        before: "The little boy",
+        after: "hungry after PE class.",
+        category: "be",
+        root: "be",
+        subjectType: "third_singular",
+        answer: "is",
+        hintText: "提示：hungry（飢餓的）是形容詞，句子「沒有動作」，主詞 The little boy 是單數。",
+        beWrongSubjectMsg: "⚠️ 方向對了！hungry 是形容詞（沒有動作），單數主詞 The little boy 要搭配 be 動詞 is 喔！",
+        successMsg: "⭕️ 正確！hungry 是形容詞（沒有動作），單數主詞 The little boy 搭配 be 動詞 is。"
+      },
+      {
+        id: 16,
+        zh: "我姊姊週日會看漫畫書。",
+        before: "My sister",
+        after: "comic books on Sundays.",
+        category: "action",
+        root: "read",
+        subjectType: "third_singular",
+        answer: "reads",
+        hintText: "提示：看書（read comic books）「有動作」，主詞 My sister 是第三人稱單數。",
+        successMsg: "⭕️ 正確！read comic books 有動作，主詞 My sister 是第三人稱單數，一般動詞加 s（reads）！"
+      },
+      {
+        id: 17,
+        zh: "孩子們對這趟旅行感到很興奮。",
+        before: "The kids",
+        after: "excited about the trip.",
+        category: "be",
+        root: "be",
+        subjectType: "plural_or_you",
+        answer: "are",
+        hintText: "提示：excited（興奮的）是形容詞，句子「沒有動作」，注意 kids 是複數名詞。",
+        beWrongSubjectMsg: "⚠️ 方向對了！excited 是形容詞（沒有動作），但 kids 是複數，要寫成 are 喔！",
+        successMsg: "⭕️ 正確！excited 是形容詞（沒有動作），複數主詞 The kids 搭配 be 動詞 are。"
+      },
+      {
+        id: 18,
+        zh: "Amy 每天早上七點吃早餐。",
+        before: "Amy",
+        after: "breakfast at seven every morning.",
+        category: "action",
+        root: "eat",
+        subjectType: "third_singular",
+        answer: "eats",
+        hintText: "提示：吃早餐（eat breakfast）「有動作」，主詞 Amy 是第三人稱單數。",
+        successMsg: "⭕️ 正確！eat breakfast 有動作，主詞 Amy 是第三人稱單數，一般動詞加 s（eats）！"
+      },
+      {
+        id: 19,
+        zh: "我們週五晚上一起看電視。",
+        before: "We",
+        after: "TV together on Friday nights.",
+        category: "action",
+        root: "watch",
+        subjectType: "plural_or_you",
+        answer: "watch",
+        hintText: "提示：看電視（watch TV）「有動作」，主詞 We 是複數。",
+        successMsg: "⭕️ 正確！watch TV 有動作，主詞 We 是複數，一般動詞用原形 watch！"
+      },
+      {
+        id: 20,
+        zh: "她每天花兩小時練鋼琴。",
+        before: "She",
+        after: "two hours practicing the piano every day.",
+        category: "action",
+        root: "spend",
+        subjectType: "third_singular",
+        answer: "spends",
+        hintText: "提示：花時間（spend）「有動作」，主詞 She 是第三人稱單數（千萬別寫 is spend 或 spending）。",
+        successMsg: "⭕️ 正確！spend two hours practicing 有動作，主詞 She 是第三人稱單數，直接用 spends，前面不加 is！"
+      }
+    ];
+
+    // State
+    let currentIndex = 0;
+    let showAllMode = false;
+    let grammarCollapsed = false;
+    let struckVerbs = new Set();
+
+    let answersState = QUESTIONS.map(() => ({
+      userInput: "",
+      status: "unanswered", // "unanswered" | "wrong" | "correct"
+      feedbackText: ""
+    }));
+
+    function initApp() {
+      try {
+        renderWordBank();
+        renderPills();
+        renderQuestions(null, true);
+        updateProgressBadge();
+      } catch (err) {
+        console.error("初始化練習介面時發生錯誤：", err);
+      }
+    }
+
+    // Render centralized top Word Bank with click-to-strikethrough
+    function renderWordBank() {
+      const container = document.getElementById("wordbank-container");
+      if (!container) return;
+      container.innerHTML = "";
+
+      WORD_BANK_VERBS.forEach((verb) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = verb;
+        const isStruck = struckVerbs.has(verb);
+        btn.className = [
+          "px-4 py-2 rounded-xl text-sm sm:text-base font-semibold border transition cursor-pointer select-none",
+          isStruck
+            ? "strike-word"
+            : "bg-slate-50 hover:bg-indigo-50 text-slate-800 hover:text-indigo-700 border-slate-300 hover:border-indigo-300 shadow-2xs"
+        ].join(" ");
+
+        btn.onclick = () => {
+          if (struckVerbs.has(verb)) {
+            struckVerbs.delete(verb);
+          } else {
+            struckVerbs.add(verb);
+          }
+          renderWordBank();
+        };
+
+        container.appendChild(btn);
+      });
+    }
+
+    function clearStrikethroughs() {
+      struckVerbs.clear();
+      renderWordBank();
+    }
+
+    function toggleGrammarBox() {
+      grammarCollapsed = !grammarCollapsed;
+      const box = document.getElementById("grammar-box");
+      const btn = document.getElementById("toggle-grammar-btn");
+      if (grammarCollapsed) {
+        box.classList.add("hidden");
+        btn.textContent = "文法提示 ▼";
+      } else {
+        box.classList.remove("hidden");
+        btn.textContent = "文法提示 ▲";
+      }
+    }
+
+    function toggleViewMode() {
+      showAllMode = !showAllMode;
+      const btn = document.getElementById("view-mode-btn");
+      btn.textContent = showAllMode ? "單題專注 Focus View" : "全部展開 Show All";
+      renderQuestions(null, !showAllMode);
+    }
+
+    function stepQuestion(delta) {
+      const next = currentIndex + delta;
+      if (next >= 0 && next < QUESTIONS.length) {
+        currentIndex = next;
+        renderPills();
+        renderQuestions(null, true);
+      }
+    }
+
+    function selectQuestion(idx) {
+      if (idx >= 0 && idx < QUESTIONS.length) {
+        currentIndex = idx;
+        renderPills();
+        renderQuestions(null, true);
+      }
+    }
+
+    function renderPills() {
+      const pillsContainer = document.getElementById("question-pills");
+      if (!pillsContainer) return;
+      pillsContainer.innerHTML = "";
+
+      QUESTIONS.forEach((q, idx) => {
+        const isSolved = answersState[idx].status === "correct";
+        const isCurrent = idx === currentIndex;
+
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.textContent = `#${q.id}${isSolved ? " ✓" : ""}`;
+
+        let styleClass = "bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200";
+        if (isSolved && isCurrent) {
+          styleClass = "bg-emerald-600 text-white border-emerald-700 ring-2 ring-emerald-300";
+        } else if (isSolved) {
+          styleClass = "bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-300";
+        } else if (isCurrent) {
+          styleClass = "bg-indigo-600 text-white border-indigo-700 ring-2 ring-indigo-300";
+        }
+
+        pill.className = `py-2 px-2 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer ${styleClass}`;
+        pill.onclick = () => selectQuestion(idx);
+        pillsContainer.appendChild(pill);
+      });
+    }
+
+    // Diagnostic parser for typed student input
+    function diagnoseInput(q, rawInput) {
+      const normalized = rawInput.trim().toLowerCase().replace(/\s+/g, " ");
+
+      if (!normalized) {
+        return {
+          isCorrect: false,
+          message: "請先在空格中輸入動詞（am / is / are 或一般動詞變化）再按檢查喔！"
+        };
+      }
+
+      if (normalized === q.answer) {
+        return {
+          isCorrect: true,
+          message: q.successMsg
+        };
+      }
+
+      // 1. Check "be + verb" combo (e.g., "is spend", "is take", "is takes", "am spend", "are play", "is spending")
+      const tokens = normalized.split(" ");
+      if (tokens.length >= 2 && BE_FORMS.includes(tokens[0])) {
+        return {
+          isCorrect: false,
+          message: "⚠️ 兩個動詞打架了！一句話只能有一個主要動詞，不能把 be 動詞（am / is / are）和一般動詞直接連在一起。"
+        };
+      }
+
+      // 2. Check standalone -ing form without be-verb (e.g., "spending", "taking", "cooking", "dancing")
+      let matchedIngRoot = null;
+      for (const [root, forms] of Object.entries(ACTION_ROOTS)) {
+        if (normalized === forms.ing) {
+          matchedIngRoot = root;
+          break;
+        }
+      }
+      if (matchedIngRoot || (normalized.endsWith("ing") && normalized.length > 4 && normalized !== "sing")) {
+        return {
+          isCorrect: false,
+          message: "⚠️ 動詞不能單獨穿 -ing 夾克當主要動詞！這句是每天的習慣，直接用現在簡單式（原形或加 -s/-es）就好。"
+        };
+      }
+
+      // 3. Check if student typed base form "be" directly
+      if (normalized === "be") {
+        return {
+          isCorrect: false,
+          message: "⚠️ 方向對了！這句沒有動作需要 be 動詞，但要根據主詞（I / He / They）變化成 am、is 或 are 喔！"
+        };
+      }
+
+      const isTypedBe = BE_FORMS.includes(normalized);
+
+      // Identify if typed word matches any action verb form in our bank
+      let matchedRoot = null;
+      let typedFormType = null; // "base" | "third"
+      for (const [root, forms] of Object.entries(ACTION_ROOTS)) {
+        if (normalized === forms.base) {
+          matchedRoot = root;
+          typedFormType = "base";
+          break;
+        }
+        if (normalized === forms.third || normalized === `${root}s` || normalized === `${root}es` || normalized === "studys") {
+          matchedRoot = root;
+          typedFormType = "third";
+          break;
+        }
+      }
+
+      // 4. Question expects BE-VERB (no action)
+      if (q.category === "be") {
+        if (isTypedBe) {
+          return {
+            isCorrect: false,
+            message: q.beWrongSubjectMsg
+          };
+        }
+        return {
+          isCorrect: false,
+          message: "⚠️ 這句話在描述狀態、身分或地點，「沒有動作」，不能放一般動詞，請用 be 動詞（am / is / are）！"
+        };
+      }
+
+      // 5. Question expects ACTION VERB (has action)
+      if (isTypedBe) {
+        return {
+          isCorrect: false,
+          message: "⚠️ 抓到了！這句有動作，不能用 be 動詞，請從詞庫挑出對應的動作動詞！"
+        };
+      }
+
+      if (matchedRoot === q.root) {
+        // Right action verb root, wrong inflection or spelling
+        if (q.subjectType === "third_singular") {
+          if (typedFormType === "base") {
+            return {
+              isCorrect: false,
+              message: "⚠️ 動詞選對了！但主詞是第三人稱單數，現在簡單式字尾要加 s / es / ies 喔！"
+            };
+          }
+          // e.g., typed "studys" instead of "studies" or "watchs" instead of "watches"
+          return {
+            isCorrect: false,
+            message: `⚠️ 動詞選對了，但拼字變化再檢查一下（例如 study 要去 y 加 ies 變成 ${q.answer}）。`
+          };
+        } else {
+          // Subject is I / You / We / They / plural
+          if (typedFormType === "third") {
+            return {
+              isCorrect: false,
+              message: "⚠️ 動詞選對了！但主詞不是第三人稱單數，現在簡單式用原形動詞，不用加 s 喔！"
+            };
+          }
+        }
+      }
+
+      if (matchedRoot && matchedRoot !== q.root) {
+        return {
+          isCorrect: false,
+          message: "⚠️ 方向對了，這句需要一般動詞！但中文意思不太符合這句，請看中文提示再挑一個動作動詞。"
+        };
+      }
+
+      return {
+        isCorrect: false,
+        message: "⚠️ 拼字或動詞類型不太對喔！先看上方 Word Bank 的 12 個單字，判斷沒有動作（am / is / are）或有動作（一般動詞）。"
+      };
+    }
+
+    function showHint(qIndex) {
+      const q = QUESTIONS[qIndex];
+      if (answersState[qIndex].status !== "correct") {
+        answersState[qIndex].status = "hint";
+        answersState[qIndex].feedbackText = `💡 ${q.hintText}`;
+        renderQuestions(null, false);
+      }
+    }
+
+    function checkQuestion(qIndex) {
+      const q = QUESTIONS[qIndex];
+      const inputEl = document.getElementById(`input-q-${qIndex}`);
+      const currentVal = inputEl ? inputEl.value : answersState[qIndex].userInput;
+
+      answersState[qIndex].userInput = currentVal;
+      const result = diagnoseInput(q, currentVal);
+
+      if (result.isCorrect) {
+        answersState[qIndex].status = "correct";
+        answersState[qIndex].userInput = q.answer;
+        answersState[qIndex].feedbackText = result.message;
+      } else {
+        answersState[qIndex].status = "wrong";
+        answersState[qIndex].feedbackText = result.message;
+      }
+
+      updateProgressBadge();
+      renderPills();
+      renderQuestions(!result.isCorrect ? qIndex : null, !result.isCorrect);
+    }
+
+    function revealAnswer(qIndex) {
+      const q = QUESTIONS[qIndex];
+      answersState[qIndex].userInput = q.answer;
+      answersState[qIndex].status = "correct";
+      answersState[qIndex].feedbackText = `💡 已顯示答案：${q.answer}。${q.successMsg.replace("⭕️ 正確！", "")}`;
+
+      updateProgressBadge();
+      renderPills();
+      renderQuestions(null, false);
+    }
+
+    function clearSingleQuestion(qIndex) {
+      answersState[qIndex] = {
+        userInput: "",
+        status: "unanswered",
+        feedbackText: ""
+      };
+      updateProgressBadge();
+      renderPills();
+      renderQuestions(null, true);
+    }
+
+    function resetAllPractice() {
+      currentIndex = 0;
+      struckVerbs.clear();
+      answersState = QUESTIONS.map(() => ({
+        userInput: "",
+        status: "unanswered",
+        feedbackText: ""
+      }));
+      updateProgressBadge();
+      renderWordBank();
+      renderPills();
+      renderQuestions(null, true);
+    }
+
+    function updateProgressBadge() {
+      const solvedCount = answersState.filter((item) => item.status === "correct").length;
+      const badge = document.getElementById("progress-badge");
+      const completionCard = document.getElementById("completion-card");
+
+      if (badge) {
+        badge.textContent = `${solvedCount} / ${QUESTIONS.length} 完成`;
+      }
+      if (completionCard) {
+        if (solvedCount === QUESTIONS.length) {
+          completionCard.classList.remove("hidden");
+        } else {
+          completionCard.classList.add("hidden");
+        }
+      }
+    }
+
+    function renderQuestions(shakeIndex = null, autoFocusCurrent = false) {
+      const stage = document.getElementById("questions-stage");
+      if (!stage) return;
+      stage.innerHTML = "";
+
+      const visibleIndices = showAllMode
+        ? QUESTIONS.map((_, i) => i)
+        : [currentIndex];
+
+      visibleIndices.forEach((idx) => {
+        const q = QUESTIONS[idx];
+        const state = answersState[idx];
+
+        const card = document.createElement("article");
+        card.className = "bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4";
+
+        // Zero-spoiler card header: ONLY "第 X 題 / Question X" and "X / 15"
+        const headerRow = document.createElement("div");
+        headerRow.className = "flex items-center justify-between gap-2 pb-3 border-b border-slate-100";
+
+        const titleSpan = document.createElement("div");
+        titleSpan.className = "text-sm font-bold text-slate-800";
+        titleSpan.textContent = `第 ${q.id} 題 / Question ${q.id}`;
+
+        const counterSpan = document.createElement("div");
+        counterSpan.className = "text-xs sm:text-sm font-semibold text-slate-500";
+        counterSpan.textContent = `${q.id} / ${QUESTIONS.length}`;
+
+        headerRow.appendChild(titleSpan);
+        headerRow.appendChild(counterSpan);
+        card.appendChild(headerRow);
+
+        // Traditional Chinese meaning prompt
+        const zhLine = document.createElement("p");
+        zhLine.className = "text-sm sm:text-base text-slate-600 font-medium";
+        zhLine.textContent = `中文句意：${q.zh}`;
+        card.appendChild(zhLine);
+
+        // English sentence with inline text input box
+        const sentenceBox = document.createElement("div");
+        sentenceBox.className = "text-lg sm:text-xl font-semibold text-slate-900 flex flex-wrap items-center gap-2.5 bg-slate-50 rounded-xl p-4 border border-slate-200/80";
+
+        const beforeSpan = document.createElement("span");
+        beforeSpan.textContent = q.before;
+
+        const inputEl = document.createElement("input");
+        inputEl.type = "text";
+        inputEl.id = `input-q-${idx}`;
+        inputEl.value = state.userInput;
+        inputEl.placeholder = "輸入動詞...";
+        inputEl.autocomplete = "off";
+        inputEl.autocapitalize = "none";
+        inputEl.spellcheck = false;
+
+        let inputBorderClass = "border-indigo-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-200 bg-white text-indigo-900";
+        if (state.status === "correct") {
+          inputBorderClass = "border-emerald-500 bg-emerald-50 text-emerald-900";
+        } else if (state.status === "wrong") {
+          inputBorderClass = "border-rose-400 bg-rose-50 text-rose-900 focus:border-rose-600 focus:ring-2 focus:ring-rose-200";
+        }
+
+        inputEl.className = `w-36 sm:w-44 px-3 py-1.5 rounded-lg border-2 text-center text-base sm:text-lg font-bold outline-none transition ${inputBorderClass}`;
+
+        inputEl.addEventListener("input", (e) => {
+          answersState[idx].userInput = e.target.value;
+        });
+
+        inputEl.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            checkQuestion(idx);
+          }
+        });
+
+        const afterSpan = document.createElement("span");
+        afterSpan.textContent = q.after;
+
+        sentenceBox.appendChild(beforeSpan);
+        sentenceBox.appendChild(inputEl);
+        sentenceBox.appendChild(afterSpan);
+        card.appendChild(sentenceBox);
+
+        // Action bar (Check Answer, Hint/Show Answer, Clear)
+        const actionRow = document.createElement("div");
+        actionRow.className = "flex flex-wrap items-center justify-between gap-2.5";
+
+        const leftBtns = document.createElement("div");
+        leftBtns.className = "flex flex-wrap items-center gap-2.5";
+
+        const checkBtn = document.createElement("button");
+        checkBtn.type = "button";
+        checkBtn.textContent = "檢查答案 Check";
+        checkBtn.className = "px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-xs transition cursor-pointer";
+        checkBtn.onclick = () => checkQuestion(idx);
+
+        const hintBtn = document.createElement("button");
+        hintBtn.type = "button";
+        hintBtn.textContent = "看提示 Hint";
+        hintBtn.className = "px-3.5 py-2.5 rounded-xl text-sm font-medium bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition cursor-pointer";
+        hintBtn.onclick = () => showHint(idx);
+
+        const revealBtn = document.createElement("button");
+        revealBtn.type = "button";
+        revealBtn.textContent = "顯示答案";
+        revealBtn.className = "px-3.5 py-2.5 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition cursor-pointer";
+        revealBtn.onclick = () => revealAnswer(idx);
+
+        leftBtns.appendChild(checkBtn);
+        leftBtns.appendChild(hintBtn);
+        leftBtns.appendChild(revealBtn);
+
+        if (state.userInput || state.status !== "unanswered") {
+          const clearBtn = document.createElement("button");
+          clearBtn.type = "button";
+          clearBtn.textContent = "清除重寫";
+          clearBtn.className = "px-3.5 py-2.5 rounded-xl text-sm font-medium bg-white hover:bg-slate-50 text-slate-600 border border-slate-300 transition cursor-pointer";
+          clearBtn.onclick = () => clearSingleQuestion(idx);
+          leftBtns.appendChild(clearBtn);
+        }
+
+        const enterHint = document.createElement("span");
+        enterHint.className = "text-xs text-slate-400 hidden sm:inline";
+        enterHint.textContent = "提示：輸入後可直接按 Enter 檢查";
+
+        actionRow.appendChild(leftBtns);
+        actionRow.appendChild(enterHint);
+        card.appendChild(actionRow);
+
+        // Diagnostic feedback box
+        if (state.feedbackText) {
+          const fbBox = document.createElement("div");
+          const isOk = state.status === "correct";
+          const isHint = state.status === "hint";
+          fbBox.className = [
+            "rounded-xl p-3.5 text-sm leading-relaxed border",
+            isOk
+              ? "bg-emerald-50 border-emerald-200 text-emerald-900"
+              : isHint
+              ? "bg-amber-50 border-amber-200 text-amber-900"
+              : "bg-rose-50 border-rose-200 text-rose-900",
+            shakeIndex === idx ? "shake-feedback" : ""
+          ].join(" ");
+          fbBox.textContent = state.feedbackText;
+          card.appendChild(fbBox);
+        }
+
+        stage.appendChild(card);
+      });
+
+      if (autoFocusCurrent && !showAllMode) {
+        const activeInput = document.getElementById(`input-q-${currentIndex}`);
+        if (activeInput) {
+          activeInput.focus();
+        }
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
