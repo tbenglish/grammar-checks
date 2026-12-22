@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>過去簡單式基礎快測：Be 動詞 vs. 一般動詞 (20 題)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(4px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .feedback-pop {
+      animation: popIn 0.2s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Dark Slate Top Header -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 shadow-md">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 mb-2">
+            <span>國二英文</span>
+            <span>•</span>
+            <span>Zoom 課堂快測</span>
+            <span>•</span>
+            <span>Simple Past</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">
+            過去簡單式基礎快測：Be 動詞 vs. 一般動詞 (20 題)
+          </h1>
+        </div>
+
+        <!-- Counters & Reset -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div id="progress-badge" class="px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 text-sm font-semibold">
+            0 / 20 完成
+          </div>
+          <div id="score-badge" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-sm font-semibold">
+            得分：0 / 20
+          </div>
+          <button
+            type="button"
+            onclick="resetQuiz()"
+            class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+          >
+            重新測驗 Reset All
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+    <!-- Question Navigation Bar -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
+        <div class="text-sm font-semibold text-slate-700">
+          題號選擇 <span class="text-xs font-normal text-slate-500">（作答後即時鎖定並顯示診斷回饋）</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="view-mode-btn"
+            type="button"
+            onclick="toggleViewMode()"
+            class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-semibold transition cursor-pointer"
+          >
+            全部展開 Show All
+          </button>
+          <button
+            type="button"
+            onclick="stepQuestion(-1)"
+            class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-medium transition cursor-pointer"
+          >
+            ← 上一題
+          </button>
+          <button
+            type="button"
+            onclick="stepQuestion(1)"
+            class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-medium transition cursor-pointer"
+          >
+            下一題 →
+          </button>
+        </div>
+      </div>
+
+      <!-- #1 to #20 Pills -->
+      <div id="question-pills" class="grid grid-cols-5 sm:grid-cols-10 gap-2"></div>
+    </section>
+
+    <!-- Summary Banner (Shown when all 20 are answered) -->
+    <section id="summary-banner" class="hidden rounded-2xl p-6 text-center shadow-sm border-2 transition-all">
+      <h2 id="summary-title" class="text-xl sm:text-2xl font-bold mb-1"></h2>
+      <p id="summary-subtitle" class="text-sm sm:text-base font-medium mb-4"></p>
+      <div class="flex justify-center gap-3">
+        <button
+          type="button"
+          onclick="toggleViewMode(true)"
+          class="px-4 py-2 rounded-xl bg-white text-slate-800 border border-slate-300 hover:bg-slate-50 text-sm font-semibold transition cursor-pointer"
+        >
+          全部展開檢討
+        </button>
+        <button
+          type="button"
+          onclick="resetQuiz()"
+          class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition cursor-pointer"
+        >
+          再測一次
+        </button>
+      </div>
+    </section>
+
+    <!-- Questions Stage -->
+    <section id="questions-stage" class="space-y-4"></section>
+  </main>
+
+  <script>
+    const OPTION_LABELS = ["A", "B", "C", "D"];
+
+    // Exact 20 Past Simple questions with targeted diagnostic feedback
+    const QUIZ_DATA = [
+      {
+        id: 1,
+        before: "She",
+        after: "the bus to school yesterday morning.",
+        options: ["was take", "took", "takes", "taking"],
+        answer: "took",
+        feedback: "yesterday morning 是過去時間，「搭公車」是有動作的句子，直接用過去式 took；不能寫 was take（動詞打架）、takes（現在式干擾）或單獨用 taking。"
+      },
+      {
+        id: 2,
+        before: "My mom",
+        after: "30 minutes cooking dinner last night.",
+        options: ["spent", "was spend", "spends", "spending"],
+        answer: "spent",
+        feedback: "last night 是過去時間，spend + 時間 + V-ing 為動作句，用 spent；不能寫 was spend（動詞打架）、spends（現在式干擾）或只留 spending。"
+      },
+      {
+        id: 3,
+        before: "The new shoes I bought last week",
+        after: "very expensive.",
+        options: ["were", "was", "are", "were buy"],
+        answer: "were",
+        feedback: "句子主詞核心是 The new shoes（複數），very expensive 為無動作狀態，且 last week 為過去時間，所以配 were；不能用 was（單數不合）、are（現在式干擾）或 were buy。"
+      },
+      {
+        id: 4,
+        before: "Tom",
+        after: "English in his room last night.",
+        options: ["was study", "studied", "studyed", "studying"],
+        answer: "studied",
+        feedback: "「念英文」是有動作的過去事件，study 為子音＋y 結尾，去 y 加 -ied 變成 studied；不能寫 was study、studyed（拼字錯）或 studying。"
+      },
+      {
+        id: 5,
+        before: "Amber and Chloe",
+        after: "in the music room after school yesterday.",
+        options: ["were", "was", "are", "dancing"],
+        answer: "were",
+        feedback: "yesterday 表示過去時間，in the music room 是地點狀態；主詞 Amber and Chloe 為複數，配 were（不能用現在式 are、單數 was，或缺 be 動詞的 dancing）。"
+      },
+      {
+        id: 6,
+        before: "My dad",
+        after: "coffee before work yesterday.",
+        options: ["drank", "was drink", "drinked", "drinking"],
+        answer: "drank",
+        feedback: "「喝咖啡」是有動作的過去事件，drink 為不規則變化 drank；不能寫 was drink、drinked（拼字錯）或 drinking。"
+      },
+      {
+        id: 7,
+        before: "The little boy",
+        after: "hungry after PE class yesterday afternoon.",
+        options: ["was", "were", "ate", "had"],
+        answer: "was",
+        feedback: "hungry 是形容詞狀態（無動作），yesterday afternoon 為過去時間，主詞 The little boy 為單數，配 was；不能用複數 were 或動作動詞 ate/had。"
+      },
+      {
+        id: 8,
+        before: "We",
+        after: "TV together last Friday night.",
+        options: ["were watch", "watched", "watch", "watching"],
+        answer: "watched",
+        feedback: "last Friday night 是過去時間，「看電視」是規則動詞 watched；不能寫 were watch（動詞打架）、watch（現在式干擾）或 watching。"
+      },
+      {
+        id: 9,
+        before: "You",
+        after: "too much money on games last month.",
+        options: ["were spend", "spent", "spending", "spended"],
+        answer: "spent",
+        feedback: "last month 是過去時間，spend 為不規則過去式 spent；不能寫 were spend（動詞打架）、spending 或 spended（拼字錯）。"
+      },
+      {
+        id: 10,
+        before: "I",
+        after: "very tired after soccer practice yesterday.",
+        options: ["am", "was", "were", "had"],
+        answer: "was",
+        feedback: "yesterday 是過去時間，very tired 為無動作狀態，主詞 I 配 was；am 為現在式干擾，were 用於複數主詞。"
+      },
+      {
+        id: 11,
+        before: "Emma",
+        after: "K-pop dance videos for an hour last night.",
+        options: ["watched", "was watch", "watches", "watching"],
+        answer: "watched",
+        feedback: "last night 是過去時間，「看影片」用 watched；不能寫 was watch（動詞打架）、watches（現在式干擾）或 watching。"
+      },
+      {
+        id: 12,
+        before: "The classroom",
+        after: "very quiet ten minutes ago.",
+        options: ["was", "were", "staying", "did"],
+        answer: "was",
+        feedback: "ten minutes ago 是過去時間，very quiet 為無動作狀態，主詞 The classroom 為單數，配 was；staying 缺 be 動詞，did 無法接形容詞。"
+      },
+      {
+        id: 13,
+        before: "They",
+        after: "soccer in the park last Sunday.",
+        options: ["played", "were play", "plaied", "playing"],
+        answer: "played",
+        feedback: "last Sunday 是過去時間，play 為母音＋y 結尾，直接加 -ed 變成 played；不能寫 were play、plaied（拼字錯）或 playing。"
+      },
+      {
+        id: 14,
+        before: "My sister",
+        after: "a storybook before bed last night.",
+        options: ["read", "was read", "reads", "reading"],
+        answer: "read",
+        feedback: "last night 是過去時間，read 的過去式拼字不變（發音 /rɛd/）；不能寫 was read（動詞打架）、reads（現在式干擾）或 reading。"
+      },
+      {
+        id: 15,
+        before: "The tickets",
+        after: "a lot cheaper last year.",
+        options: ["were", "was", "were cost", "had"],
+        answer: "were",
+        feedback: "last year 是過去時間，a lot cheaper 為無動作狀態，主詞 The tickets 為複數，配 were；不能用 was 或動詞打架的 were cost。"
+      },
+      {
+        id: 16,
+        before: "Kevin",
+        after: "a song at the school party last month.",
+        options: ["sang", "was sing", "singed", "singing"],
+        answer: "sang",
+        feedback: "last month 是過去時間，sing 為不規則過去式 sang；不能寫 was sing、singed（拼字錯）或 singing。"
+      },
+      {
+        id: 17,
+        before: "She",
+        after: "the movie a lot when she was ten.",
+        options: ["loved", "was love", "loves", "loving"],
+        answer: "loved",
+        feedback: "when she was ten 是過去時間，love 字尾有 e，加 -d 變成 loved；不能寫 was love、loves（現在式干擾）或 loving。"
+      },
+      {
+        id: 18,
+        before: "We",
+        after: "at home during the typhoon last summer.",
+        options: ["were", "was", "were stay", "did"],
+        answer: "were",
+        feedback: "last summer 是過去時間，at home 為地點狀態，主詞 We 為複數，配 were；不能用 was、were stay（動詞打架）或 did。"
+      },
+      {
+        id: 19,
+        before: "My brother",
+        after: "fried rice for dinner two nights ago.",
+        options: ["cooked", "was cook", "cooks", "cooking"],
+        answer: "cooked",
+        feedback: "two nights ago 是過去時間，cook 為規則過去式 cooked；不能寫 was cook、cooks（現在式干擾）或 cooking。"
+      },
+      {
+        id: 20,
+        before: "They",
+        after: "at the concert hall last weekend.",
+        options: ["was", "were go", "did", "were"],
+        answer: "were",
+        feedback: "last weekend 是過去時間，at the concert hall 為地點狀態，主詞 They 為複數，配 were；不能用單數 was、were go（動詞打架）或 did。"
+      }
+    ];
+
+    let currentIndex = 0;
+    let showAllMode = false;
+    let userResponses = QUIZ_DATA.map(() => ({
+      selected: null,
+      isCorrect: false
+    }));
+
+    function initQuiz() {
+      try {
+        renderPills();
+        renderQuestions();
+        updateHeaderAndSummary();
+      } catch (err) {
+        console.error("Quiz initialization error:", err);
+      }
+    }
+
+    function toggleViewMode(forceShowAll = null) {
+      showAllMode = forceShowAll !== null ? forceShowAll : !showAllMode;
+      const btn = document.getElementById("view-mode-btn");
+      btn.textContent = showAllMode ? "單題專注 Focus View" : "全部展開 Show All";
+      renderQuestions();
+    }
+
+    function stepQuestion(delta) {
+      const next = currentIndex + delta;
+      if (next >= 0 && next < QUIZ_DATA.length) {
+        currentIndex = next;
+        renderPills();
+        renderQuestions();
+      }
+    }
+
+    function selectQuestion(idx) {
+      if (idx >= 0 && idx < QUIZ_DATA.length) {
+        currentIndex = idx;
+        renderPills();
+        renderQuestions();
+      }
+    }
+
+    function handleAnswer(qIndex, chosenOption) {
+      if (userResponses[qIndex].selected !== null) return; // Lock after selection
+
+      const q = QUIZ_DATA[qIndex];
+      userResponses[qIndex] = {
+        selected: chosenOption,
+        isCorrect: chosenOption === q.answer
+      };
+
+      renderPills();
+      renderQuestions();
+      updateHeaderAndSummary();
+    }
+
+    function resetQuiz() {
+      currentIndex = 0;
+      userResponses = QUIZ_DATA.map(() => ({
+        selected: null,
+        isCorrect: false
+      }));
+      renderPills();
+      renderQuestions();
+      updateHeaderAndSummary();
+    }
+
+    function updateHeaderAndSummary() {
+      const answeredCount = userResponses.filter((r) => r.selected !== null).length;
+      const correctCount = userResponses.filter((r) => r.isCorrect).length;
+
+      document.getElementById("progress-badge").textContent = `${answeredCount} / ${QUIZ_DATA.length} 完成`;
+      document.getElementById("score-badge").textContent = `得分：${correctCount} / ${QUIZ_DATA.length}`;
+
+      const banner = document.getElementById("summary-banner");
+      const titleEl = document.getElementById("summary-title");
+      const subtitleEl = document.getElementById("summary-subtitle");
+
+      if (answeredCount === QUIZ_DATA.length) {
+        banner.classList.remove(
+          "hidden",
+          "bg-emerald-50", "border-emerald-300", "text-emerald-900",
+          "bg-amber-50", "border-amber-300", "text-amber-900",
+          "bg-indigo-50", "border-indigo-300", "text-indigo-900"
+        );
+
+        if (correctCount === 20) {
+          banner.classList.add("bg-emerald-50", "border-emerald-300", "text-emerald-900");
+          titleEl.textContent = `滿分通關！${correctCount} / 20`;
+          subtitleEl.textContent = "過去簡單式的 was/were 狀態與動作動詞雙軌都穩了，也成功擋住現在式干擾！";
+        } else if (correctCount >= 14) {
+          banner.classList.add("bg-indigo-50", "border-indigo-300", "text-indigo-900");
+          titleEl.textContent = `完成測驗！總分：${correctCount} / 20`;
+          subtitleEl.textContent = "表現很棒！點擊「全部展開檢討」，把錯題的過去時間詞與動詞變化再看一次。";
+        } else {
+          banner.classList.add("bg-amber-50", "border-amber-300", "text-amber-900");
+          titleEl.textContent = `完成測驗！總分：${correctCount} / 20`;
+          subtitleEl.textContent = "沒關係，剛好抓出盲點！先看句尾過去時間，再分 was/were 或動作動詞，按「再測一次」挑戰。";
+        }
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
+    function renderPills() {
+      const container = document.getElementById("question-pills");
+      container.innerHTML = "";
+
+      QUIZ_DATA.forEach((q, idx) => {
+        const res = userResponses[idx];
+        const isCurrent = idx === currentIndex;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+
+        let mark = "";
+        let colorClass = "bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200";
+
+        if (res.selected !== null) {
+          if (res.isCorrect) {
+            mark = " ✓";
+            colorClass = isCurrent
+              ? "bg-emerald-600 text-white border-emerald-700 ring-2 ring-emerald-300"
+              : "bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-300";
+          } else {
+            mark = " ✕";
+            colorClass = isCurrent
+              ? "bg-rose-600 text-white border-rose-700 ring-2 ring-rose-300"
+              : "bg-rose-50 hover:bg-rose-100 text-rose-800 border-rose-300";
+          }
+        } else if (isCurrent) {
+          colorClass = "bg-indigo-600 text-white border-indigo-700 ring-2 ring-indigo-300";
+        }
+
+        btn.textContent = `#${q.id}${mark}`;
+        btn.className = `py-2 px-1 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer ${colorClass}`;
+        btn.onclick = () => selectQuestion(idx);
+        container.appendChild(btn);
+      });
+    }
+
+    function renderQuestions() {
+      const stage = document.getElementById("questions-stage");
+      stage.innerHTML = "";
+
+      const indices = showAllMode ? QUIZ_DATA.map((_, i) => i) : [currentIndex];
+
+      indices.forEach((idx) => {
+        const q = QUIZ_DATA[idx];
+        const res = userResponses[idx];
+        const isAnswered = res.selected !== null;
+
+        const card = document.createElement("article");
+        card.className = "bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5";
+
+        const headerRow = document.createElement("div");
+        headerRow.className = "flex items-center justify-between pb-3 border-b border-slate-100";
+        headerRow.innerHTML = `
+          <span class="text-sm font-bold text-slate-800">第 ${q.id} 題 / Question ${q.id}</span>
+          <span class="text-xs sm:text-sm font-semibold text-slate-400">${q.id} / ${QUIZ_DATA.length}</span>
+        `;
+        card.appendChild(headerRow);
+
+        const sentenceDiv = document.createElement("div");
+        sentenceDiv.className = "text-xl sm:text-2xl font-semibold text-slate-900 bg-slate-50 rounded-xl p-4 sm:p-5 border border-slate-200/80 leading-relaxed flex flex-wrap items-center gap-2";
+
+        let blankHtml = `<span class="inline-block min-w-[92px] border-b-2 border-indigo-400 text-center text-indigo-600 px-2">______</span>`;
+        if (isAnswered) {
+          if (res.isCorrect) {
+            blankHtml = `<span class="inline-block px-3 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold">${q.answer}</span>`;
+          } else {
+            blankHtml = `<span class="inline-block px-3 py-0.5 rounded-lg bg-rose-100 text-rose-800 border border-rose-300 line-through font-bold">${res.selected}</span> <span class="inline-block px-3 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold">${q.answer}</span>`;
+          }
+        }
+
+        sentenceDiv.innerHTML = `<span>${q.before}</span> ${blankHtml} <span>${q.after}</span>`;
+        card.appendChild(sentenceDiv);
+
+        const optionsGrid = document.createElement("div");
+        optionsGrid.className = "grid grid-cols-1 sm:grid-cols-2 gap-3";
+
+        q.options.forEach((opt, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.disabled = isAnswered;
+
+          const isSelected = res.selected === opt;
+          const isRightAnswer = opt === q.answer;
+
+          let btnStyle = "bg-white hover:bg-indigo-50 text-slate-800 border-slate-300 hover:border-indigo-400 cursor-pointer";
+          let labelBadgeStyle = "bg-slate-100 text-slate-600 border-slate-200";
+          let statusIcon = "";
+
+          if (isAnswered) {
+            if (isRightAnswer) {
+              btnStyle = "bg-emerald-50 text-emerald-900 border-emerald-500 ring-1 ring-emerald-400 cursor-default";
+              labelBadgeStyle = "bg-emerald-600 text-white border-emerald-600";
+              statusIcon = `<span class="ml-auto text-emerald-700 font-bold">✓</span>`;
+            } else if (isSelected && !isRightAnswer) {
+              btnStyle = "bg-rose-50 text-rose-900 border-rose-400 cursor-default";
+              labelBadgeStyle = "bg-rose-600 text-white border-rose-600";
+              statusIcon = `<span class="ml-auto text-rose-700 font-bold">✕</span>`;
+            } else {
+              btnStyle = "bg-slate-50 text-slate-400 border-slate-200 opacity-70 cursor-default";
+              labelBadgeStyle = "bg-slate-100 text-slate-400 border-slate-200";
+            }
+          }
+
+          btn.className = `flex items-center gap-3 w-full px-4 py-3.5 rounded-xl border-2 text-left text-base sm:text-lg font-semibold transition ${btnStyle}`;
+          btn.innerHTML = `
+            <span class="w-8 h-8 flex items-center justify-center rounded-lg border text-sm font-bold shrink-0 ${labelBadgeStyle}">
+              ${OPTION_LABELS[optIdx]}
+            </span>
+            <span>${opt}</span>
+            ${statusIcon}
+          `;
+          btn.onclick = () => handleAnswer(idx, opt);
+          optionsGrid.appendChild(btn);
+        });
+
+        card.appendChild(optionsGrid);
+
+        if (isAnswered) {
+          const fb = document.createElement("div");
+          const isOk = res.isCorrect;
+          fb.className = [
+            "feedback-pop rounded-xl p-4 border text-sm sm:text-base leading-relaxed",
+            isOk
+              ? "bg-emerald-50 border-emerald-200 text-emerald-900"
+              : "bg-rose-50 border-rose-200 text-rose-900"
+          ].join(" ");
+          fb.innerHTML = `
+            <div class="font-bold mb-1">${isOk ? "⭕️ 答對了！" : `⚠️ 再注意一下！（正確答案：${q.answer}）`}</div>
+            <div>${q.feedback}</div>
+          `;
+          card.appendChild(fb);
+        }
+
+        if (!showAllMode && idx < QUIZ_DATA.length - 1) {
+          const nextRow = document.createElement("div");
+          nextRow.className = "flex justify-end pt-1";
+          const nextBtn = document.createElement("button");
+          nextBtn.type = "button";
+          nextBtn.textContent = "下一題 Next →";
+          nextBtn.className = "px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition cursor-pointer";
+          nextBtn.onclick = () => stepQuestion(1);
+          nextRow.appendChild(nextBtn);
+          card.appendChild(nextRow);
+        }
+
+        stage.appendChild(card);
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", initQuiz);
+  </script>
+</body>
+</html>
